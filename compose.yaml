@@ -1,0 +1,11 @@
+services:
+  mkdocs:
+    build: .
+    image: ghcr.io/raci0n/mkdocs-extended:latest
+    command: serve --dev-addr=0.0.0.0:8000
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/docs          # live-reload on file changes
+      - .git:/docs/.git  # required for git-revision-date-localized
+    working_dir: /docs

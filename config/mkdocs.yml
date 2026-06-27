@@ -1,0 +1,27 @@
+site_name: My Documentation
+site_description: Documentation site with draw.io diagram support
+docs_dir: docs
+
+theme:
+  name: material
+  features:
+    - navigation.tabs
+    - navigation.top
+    - search.suggest
+
+plugins:
+  - search
+  - drawio:
+      viewer_url: "https://viewer.diagrams.net/js/viewer-static.min.js"
+  - git-revision-date-localized:
+      enable_creation_date: true
+      type: date
+  - print-site:
+
+extra_javascript:
+  - javascripts/drawio-reload.js
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
